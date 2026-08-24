@@ -16,7 +16,13 @@ class ExportController extends Controller
     }
     public function ExportAssetstoExcel()
     {
-        return Excel::download(new AssetsExport(), 'asset-list.xlsx');
+        // return Excel::download(new AssetsExport(), 'asset-list.xlsx');
+        // return Excel::download(new AttributeValuesSheet(), 'asset-list.xlsx');
+        // return Excel::download(new AssetsSheet(), 'asset-list.xlsx');
+        return Excel::download(
+            new AssetsExport(),
+            'asset-list.xlsx',
+        );
     }
     public function ExportUserstoPdf()
     {
@@ -28,7 +34,11 @@ class ExportController extends Controller
     }
     public function ExportAssetstoPdf()
     {
-        $assets = Asset::select('id', 'name', 'brand', 'status', 'price', 'category_id', 'Warranty')->get();
+        $assets = Asset::with([
+        'category',
+        'attribute_values.parameter'
+    ])
+    ->select('id', 'name', 'brand', 'status', 'price', 'category_id', 'Warranty')->get();
         
         $pdf = Pdf::loadView('pdf.assets', compact('assets'));
 

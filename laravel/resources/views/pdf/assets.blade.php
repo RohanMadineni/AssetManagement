@@ -22,6 +22,19 @@
 
 <h2>Asset List Report</h2>
 
+@php
+    $parameters = $assets
+        ->flatMap(function ($asset) {
+            return $asset->attribute_values
+                ->map(function ($attributeValue) {
+                    return $attributeValue->parameter;
+                });
+        })
+        ->filter()
+        ->unique('id')
+        ->values();
+@endphp
+
 <table>
     <thead>
         <tr>
@@ -31,7 +44,6 @@
             <th>Status</th>
             <th>Price</th>
             <th>Category</th>
-            {{-- <th>Warranty Expiry</th> --}}
         </tr>
     </thead>
 
@@ -44,10 +56,44 @@
                 <td>{{ $asset->status }}</td>
                 <td>{{ $asset->price }}</td>
                 <td>{{ $asset->category?->name }}</td>
-                {{-- <td>{{ $asset->Warranty }}</td> --}}
             </tr>
         @endforeach
     </tbody>
+</table>
+
+{{-- Dynamic attribute values --}}
+<h2>Asset Attribute Values</h2>
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Asset ID</th>
+            <th>Asset Name</th>
+            <th>Parameter</th>
+            <th>Value</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach($assets as $asset)
+
+            @foreach($asset->attribute_values as $attributeValue)
+
+                <tr>
+                    <td>{{ $asset->id }}</td>
+                    <td>{{ $asset->name }}</td>
+                    <td>{{ $attributeValue->parameter?->name }}</td>
+                    <td>{{ $attributeValue->value }}</td>
+                </tr>
+
+            @endforeach
+
+        @endforeach
+
+    </tbody>
+
 </table>
 
 </body>

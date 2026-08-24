@@ -16,5 +16,4 @@ export const authGuard: CanActivateFn = (route: ActivatedRouteSnapshot, state: R
   }
   else
   return router.parseUrl('/login');
-  // return false;
 };

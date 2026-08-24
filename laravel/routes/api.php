@@ -45,7 +45,7 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::middleware('auth:sanctum')->group(function(){
     Route::prefix('assets')->group(function () {
         Route::get('stats', [AssetController::class, 'stats']); 
-        Route::get('allstats', [AssetController::class, 'allstats']); 
+        Route::get('allstats', [AssetController::class, 'allstats'])->middleware(EnsureHasRole::class.':admin'); 
         Route::get('warranty/upcoming', [AssetController::class, 'upcomingWarranty']);
         Route::get('allwarranty/upcoming', [AssetController::class, 'upcomingAllWarranty']);
         Route::get('/', [AssetController::class, 'show']);

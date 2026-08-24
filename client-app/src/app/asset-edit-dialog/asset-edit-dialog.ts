@@ -27,6 +27,7 @@ export class AssetEditDialog implements OnInit{
     status: new FormControl(this.data.status),
     price: new FormControl(this.data.price), 
     Warranty: new FormControl(this.data.Warranty),
+    // category_id: new FormControl(this.data.category_id),
     attributesControls: new FormGroup({
       parameterID: new FormControl<number|null>(null),
       value: new FormControl<any|null>(null), 

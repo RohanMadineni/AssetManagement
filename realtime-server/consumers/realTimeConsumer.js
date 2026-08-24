@@ -104,6 +104,7 @@ async function startRealtimeConsumer(io) {
                     `asset_id=${notification.asset_id} ` +
                     `correlation_id=${correlationId}`
                 );
+                throw new Error('TEST: Simulated notification processing failure');
                 const notificationId = notification.id;
 
                 if (!notificationId) {

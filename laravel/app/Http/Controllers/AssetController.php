@@ -224,13 +224,23 @@ class AssetController extends Controller
             'brand'     => 'required|string|max:255',
             'price'     => 'required|numeric|min:0',
             'Warranty'  => 'required|date',
+            // 'category_id' => 'required',
         ]);
+        
+        $categoryId = $asset->category_id;
 
         if ($request->has('attributes')) {
 
             foreach ($request->input('attributes') as $parameterID => $value) {
 
                 $parameter = Parameter::findOrFail($parameterID);
+                
+                if ($parameter->category_id != $categoryId) {
+                    return response()->json([
+                        'message' => 'The parameter does not belong to the asset category.',
+                        'parameter_id' => $parameterID,
+                    ], 422);
+                }
 
                 $rules = [];
 
@@ -693,7 +703,8 @@ class AssetController extends Controller
     
     public function AssetHistory($id){
         $assignments = AssetAssignment::with('user')
-        ->where('asset_id', $id);
+        ->where('asset_id', $id)
+        ->orderBy('assigned_at', 'asc')->get();
 
         return $assignments->paginate(10);
     }

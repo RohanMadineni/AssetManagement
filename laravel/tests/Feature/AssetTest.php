@@ -54,7 +54,7 @@ class AssetTest extends TestCase
         if ($response->status() === 500) {
             dd($response->json(), $response->getContent());
         }
-
+        $response->dump();
         $response->assertStatus(422);
 
 
@@ -81,7 +81,7 @@ class AssetTest extends TestCase
         $response = $this
             ->actingAs($user)
             ->deleteJson("/api/assets/{$asset->id}");
-
+        // $response->dump();
         $response->assertStatus(403);
 
         $this->assertDatabaseHas('assets', [
@@ -128,7 +128,7 @@ class AssetTest extends TestCase
                 $numberParameter->id => '16',
             ],
         ]);
-        $response->dump();
+        // $response->dump();
         $response->assertStatus(201);
         $assetId = $response->json('id');
 
