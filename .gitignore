@@ -7,3 +7,5 @@ AssetManagement/
 dist/
 out/
 *.exe
+laravel/env
+laravel/storage/logs
