@@ -204,6 +204,15 @@ class AssetController extends Controller
                     ]);
                 }
             }
+            try{
+                Cache::tags(['assets'])->flush();
+                Log::info('Asset cache invalidated', [
+                    'operation' => 'create',
+                    'asset_id' => $asset->id,
+                ]);
+            } catch (\Throwable $e) {
+                            
+            }
             return response()->json($asset, 201);
         // } catch (\Exception $e) {
 
@@ -229,6 +238,11 @@ class AssetController extends Controller
         
         $categoryId = $asset->category_id;
 
+        $correlationId = request()->attributes->get('correlation_id');
+        Log::info('Asset updated', [
+            'asset_id' => $asset->id,
+            'correlation_id' => $correlationId,
+        ]);
         if ($request->has('attributes')) {
 
             foreach ($request->input('attributes') as $parameterID => $value) {
@@ -289,6 +303,10 @@ class AssetController extends Controller
 
         try{
             Cache::tags(['assets'])->flush();
+            Log::info('Asset cache invalidated', [
+                'operation' => 'update',
+                'asset_id' => $asset->id,
+            ]);
         } catch (\Throwable $e) {
                         
         }
@@ -304,6 +322,15 @@ class AssetController extends Controller
 
         $asset->attribute_values()->delete();
         $asset->delete();
+        try{
+            Cache::tags(['assets'])->flush();
+            Log::info('Asset cache invalidated', [
+                'operation' => 'delete',
+                'asset_id' => $asset->id,
+            ]);
+        } catch (\Throwable $e) {
+                        
+        }
         $correlationId = request()->attributes->get('correlation_id');
         Log::info('Asset deleted', [
             'asset_id' => $asset->id,
@@ -587,6 +614,12 @@ class AssetController extends Controller
         } catch (\Throwable $e) {
                         
         }
+        $correlationId = request()->attributes->get('correlation_id');
+        Log::info('Asset deleted', [
+            'asset_id' => $request->id,
+            'correlation_id' => $correlationId,
+        ]);
+
         app(RabbitMQPublisher::class)->publish(
             'asset.assigned',
             [
@@ -596,9 +629,11 @@ class AssetController extends Controller
                 'user_id' => $assignment->user_id,
                 'title' => 'Asset Assigned to',
                 'message' => $request->username,
-                'type' => 'success'
+                'type' => 'success',
+                'correlation_id' => $correlationId,
             ]
         );
+        
         return response()->json($assignment);
     
     }
@@ -631,6 +666,11 @@ class AssetController extends Controller
         } catch (\Throwable $e) {
                         
         }
+        $correlationId = request()->attributes->get('correlation_id');
+        Log::info('Asset deleted', [
+            'asset_id' => $request->id,
+            'correlation_id' => $correlationId,
+        ]);
         app(RabbitMQPublisher::class)->publish(
             'asset.returned',
             [
@@ -640,9 +680,11 @@ class AssetController extends Controller
                 'user_id' => $assignment->user_id,
                 'title' => "Asset {$assignment->asset_id}",
                 'message' => 'returned',
-                'type' => 'success'
+                'type' => 'success',
+                'correlation_id' => $correlationId,
             ]
         );
+        
         return response()->json(['message' => 'Asset returned']);
     }
 

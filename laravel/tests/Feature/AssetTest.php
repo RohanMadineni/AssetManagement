@@ -159,4 +159,22 @@ class AssetTest extends TestCase
         //     'value' => '16',
         // ]);
     }
+
+    public function test_not_found() : void{
+        /** @var \App\Models\User $user */
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->postJson('/api/laptops', [
+            'name' => 'Test Laptop',
+            'category_id' => 1,
+            'status' => 'Available',
+            'brand' => 'Dell',
+            'warranty' => '2027-12-31',
+            'price' => 1500,
+            'selected_user' => 0,
+        ]);
+        $response->dump();
+        $response->assertStatus(404);
+
+    }
 }

@@ -33,6 +33,7 @@ export class SystemPage implements OnInit{
   totalWarr = signal(0);
   page = signal(1);
   page2 = signal(1);
+  isLoading = false;
   ngOnInit(): void {
       
       this.initForm();
@@ -71,7 +72,7 @@ export class SystemPage implements OnInit{
   constructor(private assetService: AssetService, private dialog: MatDialog){}
 
   initForm(){
-
+    this.isLoading = true;
     this.assetService.getallStats().subscribe(res=>{
           this.totalAssets.set(res.total_assets);
           this.assignedAssets.set(res.assigned_assets);
@@ -104,7 +105,8 @@ export class SystemPage implements OnInit{
                 {y:this.maintenanceAssets(), name: "Under Maintenance", color: "#A855F7",}
               ]
              }]
-          });        
+          });     
+          this.isLoading = false;    
     });
     
     // this.assetService.getAllUpcomingAssets().subscribe(res => {

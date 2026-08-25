@@ -55,8 +55,11 @@
 <div style="padding: 15px; justify-items: center;">
   <!-- TABLE CARD -->
   <mat-card class="table-card">
+    <div *ngIf="isLoading">
+        Loading assets...
+    </div>
 
-    <table mat-table [dataSource]="assets()">
+    <table *ngIf="!isLoading" mat-table [dataSource]="assets()">
 
       <!-- INDEX -->
       <ng-container matColumnDef="index">

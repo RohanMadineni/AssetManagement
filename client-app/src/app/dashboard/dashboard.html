@@ -24,7 +24,10 @@
   <div class="stats-grid">
 
     <mat-card class="stat-card pink">
-      <div class="stat-content">
+      <div *ngIf="isLoading">
+        Loading stats...
+      </div>
+      <div *ngIf="!isLoading" class="stat-content">
         <div>
           <div class="stat-title">Total Assets</div>
           <div class="stat-number">{{totalAssets()}}</div>
@@ -35,7 +38,10 @@
     </mat-card>
 
     <mat-card class="stat-card blue">
-      <div class="stat-content">
+      <div *ngIf="isLoading">
+        Loading stats...
+      </div>
+      <div *ngIf="!isLoading" class="stat-content">
         <div>
           <div class="stat-title">Assigned Assets</div>
           <div class="stat-number">{{assignedAssets()}}</div>
@@ -57,7 +63,10 @@
     </mat-card> -->
 
     <mat-card class="stat-card orange">
-      <div class="stat-content">
+      <div *ngIf="isLoading">
+        Loading stats...
+      </div>
+      <div *ngIf="!isLoading" class="stat-content">
         <div>
           <div class="stat-title">Under Maintenance</div>
           <div class="stat-number">{{maintenanceAssets()}}</div>
@@ -68,7 +77,10 @@
     </mat-card>
 
     <mat-card class="stat-card purple">
-      <div class="stat-content">
+      <div *ngIf="isLoading">
+        Loading stats...
+      </div>
+      <div *ngIf="!isLoading" class="stat-content">
         <div>
           <div class="stat-title">Categories</div>
           <div class="stat-number">{{categories()}}</div>
@@ -79,10 +91,13 @@
     </mat-card>
 
     <mat-card class="stat-card green">
-      <div class="stat-content">
+      <div *ngIf="isLoading">
+        Loading stats...
+      </div>
+      <div *ngIf="!isLoading" class="stat-content">
         <div>
           <div class="stat-title">Total Asset Value</div>
-          <div class="stat-number">{{totalvalue()}}</div>
+          <div class="stat-number">{{totalvalue()| number: '.1-5'}}</div>
           <div class="stat-sub">Total value of assets</div>
         </div>
         <mat-icon>attach_money</mat-icon>

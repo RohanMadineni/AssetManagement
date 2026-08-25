@@ -33,6 +33,7 @@ export class DashboardPage implements OnInit{
   totalWarr = signal(0);
   page = signal(1);
   page2 = signal(1);
+  isLoading = false;
   ngOnInit(): void {
       // setTimeout(() => {
       this.initForm();
@@ -76,7 +77,7 @@ export class DashboardPage implements OnInit{
     const params: any = {
       page: (this.page())
     };
-
+    this.isLoading = true;
     this.assetService.getStats().subscribe(res=>{
           this.totalAssets.set(res.total_assets) ;
           this.assignedAssets.set(res.assigned_assets);
@@ -109,7 +110,8 @@ export class DashboardPage implements OnInit{
                 {y:this.maintenanceAssets(), name: "Under Maintenance", color: "#A855F7",}
               ]
              }]
-          });        
+          });   
+          this.isLoading = false;     
     });
     const params2: any = {
       page: (this.page2())

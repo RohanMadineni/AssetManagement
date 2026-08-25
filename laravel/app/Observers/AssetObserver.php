@@ -59,6 +59,13 @@ class AssetObserver
         Cache::tags(['assets'])->flush();
         // DeleteAssetFromElasticsearch::dispatch($asset->id);
         // IndexAssetToElasticsearch::dispatch($asset);
+        $correlationId = request()->attributes->get('correlation_id');
+
+        Log::info('Publishing asset.updated event', [
+            'asset_id' => $asset->id,
+            'correlation_id' => $correlationId,
+        ]);
+
         app(RabbitMQPublisher::class)->publish(
             'asset.updated',
             [
@@ -69,6 +76,7 @@ class AssetObserver
                 'title' => 'Asset Updated',
                 'message' => $asset->name,
                 'asset' => $asset->toArray(),
+                'correlation_id' => $correlationId,
             ]
         );
        

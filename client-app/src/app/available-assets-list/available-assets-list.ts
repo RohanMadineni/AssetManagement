@@ -35,6 +35,7 @@ export class AvailableAssetsList {
     category_id: '',
     status: ''
   };
+  isLoading = false;
   searchterm = "";
   @Input() user:any;
   @Input() use_name:any;
@@ -55,12 +56,14 @@ export class AvailableAssetsList {
       selected_user: this.user?this.user:0,
       ...this.filters
     };
-   
+   this.isLoading = true;
+
     this.assetService.getAllAssets(params).subscribe(res => {
       setTimeout(()=>{
         this.assets.set(res.data);
         console.log(this.assets());
         this.total.set(res.total);
+        this.isLoading = false;
       });
     });
   }

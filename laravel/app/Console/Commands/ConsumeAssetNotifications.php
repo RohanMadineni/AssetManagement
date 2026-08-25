@@ -10,7 +10,8 @@ use App\Services\ElasticsearchService;
 use App\Jobs\IndexAssetToElasticsearch;
 use App\Jobs\DeleteAssetFromElasticsearch;
 use App\Services\RabbitMQPublisher;
-
+use Illuminate\Support\Facades\Log;
+use Exception;
 class ConsumeAssetNotifications extends Command
 {
     /**
@@ -100,14 +101,24 @@ class ConsumeAssetNotifications extends Command
             false,
 
             function (AMQPMessage $message) {
-
-                try {
-
-                    $event = json_decode(
+                $event = json_decode(
                         $message->getBody(),
                         true
                     );
-                    
+                try {
+
+                    // $event = json_decode(
+                    //     $message->getBody(),
+                    //     true
+                    // );
+                    // $this->info('Received event', [
+                    //     'event' => $event['event'] ?? null,
+                    //     'asset_id' => $event['asset_id'] ?? null,
+                    //     'correlation_id' => $event['correlation_id'] ?? null,
+                    // ]);
+
+                    // throw new \Exception('TEST: Deliberate notification failure');
+
                     if ($event['event'] === 'asset.created') {
 
                         $notification = Notification::create([
@@ -188,6 +199,7 @@ class ConsumeAssetNotifications extends Command
                                 'type' => $notification->type,
                                 'is_read' => $notification->is_read,
                                 'created_at' => $notification->created_at,
+                                'correlation_id' => $event['correlation_id']
                             ]
                         );
                     }
@@ -214,6 +226,7 @@ class ConsumeAssetNotifications extends Command
                                 'type' => $notification->type,
                                 'is_read' => $notification->is_read,
                                 'created_at' => $notification->created_at,
+                                'correlation_id' => $event['correlation_id']
                             ]
                         );
                     }
@@ -241,6 +254,7 @@ class ConsumeAssetNotifications extends Command
                                 'type' => $notification->type,
                                 'is_read' => $notification->is_read,
                                 'created_at' => $notification->created_at,
+                                'correlation_id' => $event['correlation_id']
                             ]
                         );
                     }
@@ -248,6 +262,13 @@ class ConsumeAssetNotifications extends Command
                     $message->ack();
 
                 } catch (\Exception $e) {
+                    try {
+                        Log::info('Consuming asset.updated event', [
+                                                'correlation_id' => $event['correlation_id'],
+                                                'error'=>$e->getMessage()
+                                            ]);
+                    } catch(\Exception $e){};
+                    
 
                     $this->error(
                         $e->getMessage()
