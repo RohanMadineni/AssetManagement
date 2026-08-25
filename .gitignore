@@ -8,4 +8,4 @@ dist/
 out/
 *.exe
 laravel/env
-laravel/storage/logs
+laravel/storage/logs/
