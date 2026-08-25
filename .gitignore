@@ -9,3 +9,5 @@ out/
 *.exe
 laravel/env
 laravel/storage/logs/
+test.txt
+test.txt'
