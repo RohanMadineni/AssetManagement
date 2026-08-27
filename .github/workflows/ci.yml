@@ -45,6 +45,9 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
+      - name: Set commit SHA
+        run: echo "COMMIT_SHA=${GITHUB_SHA::7}" >> $GITHUB_ENV
+
       - name: Build Docker images
         run: docker compose build
 
