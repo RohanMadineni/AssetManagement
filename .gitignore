@@ -11,4 +11,4 @@ laravel/env
 laravel/storage/logs/
 test.txt
 test.txt'
-.env
+# .env
