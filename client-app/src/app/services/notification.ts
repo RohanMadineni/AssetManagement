@@ -1,4 +1,5 @@
 import { Injectable, signal, inject } from '@angular/core';
+import { SocketService } from './socket';
 import { HttpClient } from '@angular/common/http';
 import {ToastrService}  from 'ngx-toastr';
 import { environment } from '../../environment';
@@ -18,27 +19,31 @@ export interface Notification {
 export class NotificationService {
   notifications = signal<Notification[]>([]);
   toastr = inject(ToastrService)!;
-  constructor(private http:HttpClient){
-    this.loadNotifications();
+  constructor(private http:HttpClient, private socketService:SocketService){
+    // this.loadNotifications();
+    this.socketService.notification$.subscribe(
+    notification => {
+      this.add(notification);
+    }
+  );
   }
-
+  
   loadNotifications() {
 
     this.http
       .get<Notification[]>(`${environment.apiUrl}/notifications/`)
       .subscribe(data => {
-
-        // console.log('loaded notifications', data);
-
         this.notifications.set(data);
-
       });
 
   }
   add(notification: Notification) {
-    // this.notifications.update(n => [notification, ...n]);
+    this.notifications.update(list => [
+        notification,
+        ...list
+    ]);
+    // this.loadNotifications();
     this.toastr.success(notification.title + " " + notification.message).onTap.subscribe(() => {this.markAsRead(notification.id);});
-    // console.log(this.notifications());
   }
 
   markAsRead(id: number) {
@@ -59,3 +64,4 @@ export class NotificationService {
       .length;
   }
 }
+  

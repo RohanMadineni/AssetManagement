@@ -746,7 +746,7 @@ class AssetController extends Controller
     public function AssetHistory($id){
         $assignments = AssetAssignment::with('user')
         ->where('asset_id', $id)
-        ->orderBy('assigned_at', 'asc')->get();
+        ->orderBy('assigned_at', 'asc');
 
         return $assignments->paginate(10);
     }
