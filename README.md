@@ -53,6 +53,14 @@ The system consists of:
   - DB_USERNAME=
   - DB_PASSWORD=
   - ELASTICSEARCH_HOST=http://192.168.56.102:9200
+  - QUEUE_CONNECTION=rabbitmq
+  - RABBITMQ_HOST=rabbitmq
+  - RABBITMQ_PORT=5672
+  - RABBITMQ_USER=
+  - RABBITMQ_PASSWORD=
+  - RABBITMQ_QUEUE=asset-events
+  - RABBITMQ_VHOST=/
+  - RABBITMQ_EXCHANGE=asset.exchange 
 
   ### Generate the Laravel application key
   - docker compose exec laravel php artisan key:generate
@@ -66,8 +74,19 @@ The system consists of:
   ### Generate the Laravel key
   - Generate the Laravel key
   - docker compose exec laravel php artisan key:generate
+  - docker compose php artisan optimize:clear
 
-  ### 
+  ### Generate the JWT secret
+  - docker compose exec laravel php artisan jwt:secret
+  - docker compose php artisan optimize:clear
+
+  ### Run the notification queue consumer in a separate powershell window
+  - $env:COMMIT_SHA="local"
+  - docker compose exec -d laravel php artisan rabbitmq:consume-notifications
+ 
+  ### Run the elasticsearch queue consumer in a separate powershell window
+  - $env:COMMIT_SHA="local"
+  - docker compose exec -d laravel php artisan app:consume-elastic-queue
     
 ### Useful commands: 
 
