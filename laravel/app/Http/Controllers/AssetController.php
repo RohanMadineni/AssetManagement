@@ -18,6 +18,7 @@ use App\Jobs\SendRealtimeNotification;
 use Illuminate\Support\Facades\Cache;
 use App\Services\RabbitMQPublisher;
 use Illuminate\Support\Facades\Log;
+
 class AssetController extends Controller
 {
     //
@@ -599,15 +600,19 @@ class AssetController extends Controller
             return response()->json(['message' => 'Asset already assigned'], 400);
         }
 
-        $assignment = AssetAssignment::create([
-            'asset_id' => $request->asset_id,
-            'user_id' => $request->user_id,
-            'assigned_at' => now(),
-        ]);
-        
-        // Optional: update asset status
-        Asset::where('id', $request->asset_id)
-            ->update(['status' => 'assigned']);
+        $assignment = DB::transaction(function() use ($request) {
+
+            $assignment = AssetAssignment::create([
+                'asset_id' => $request->asset_id,
+                'user_id' => $request->user_id,
+                'assigned_at' => now(),
+            ]);
+            
+            // Optional: update asset status
+            Asset::where('id', $request->asset_id)
+                ->update(['status' => 'assigned']);
+            return $assignment;
+        });
 
         try{
             Cache::tags(['assets'])->flush();
@@ -643,24 +648,26 @@ class AssetController extends Controller
             'asset_id'=> 'required',
         ]);
 
-        $assignment = AssetAssignment::with('user')
-            ->where('asset_id',$request->asset_id)
-            ->whereNull('returned_at')
-            ->first();
+        $assignment = DB::transaction(function() use ($request) {
+            $assignment = AssetAssignment::with('user')
+                ->where('asset_id',$request->asset_id)
+                ->whereNull('returned_at')
+                ->first();
 
-        if (!$assignment) {
+            if (!$assignment) {
+                Asset::where('id', $request->asset_id)
+                ->update(['status' => 'available']);
+                return response()->json(['message' => 'Asset is not assigned'], 400);
+            }
+
+            $assignment->update([
+                'returned_at' => now()
+            ]);
+            
             Asset::where('id', $request->asset_id)
-            ->update(['status' => 'available']);
-            return response()->json(['message' => 'Asset is not assigned'], 400);
-        }
-
-        $assignment->update([
-            'returned_at' => now()
-        ]);
-        
-        Asset::where('id', $request->asset_id)
-            ->update(['status' => 'available']);
-        
+                ->update(['status' => 'available']);
+            return $assignment;
+        });
         try{
             Cache::tags(['assets'])->flush();
         } catch (\Throwable $e) {

@@ -30,8 +30,44 @@ The system consists of:
 **Start: docker compose up -d**
 
 ## Set Up
+
+  ### Prerequisites
+  - Docker Desktop
+  - Docker Compose
+  - PowerShell 
+
+  ### Clone the Repository 
+  - git clone https://github.com/RohanMadineni/AssetManagement.git
+  - cd AssetManagement
+
+  ### Set up Laravel
+  - cd laravel
+  - copy .env.example .env
+  - cd ..
+
+  ### Configure the Laravel environment
+  - DB_CONNECTION=mysql
+  - DB_HOST=192.168.56.102
+  - DB_PORT=3306
+  - DB_DATABASE=asset_management
+  - DB_USERNAME=
+  - DB_PASSWORD=
+  - ELASTICSEARCH_HOST=http://192.168.56.102:9200
+
+  ### Generate the Laravel application key
+  - docker compose exec laravel php artisan key:generate
+  
+  ### Build the Docker images
+  - $env:COMMIT_SHA="local"
   - docker compose build
   - docker compose up -d
+  - docker compose ps
+
+  ### Generate the Laravel key
+  - Generate the Laravel key
+  - docker compose exec laravel php artisan key:generate
+
+  ### 
     
 ### Useful commands: 
 

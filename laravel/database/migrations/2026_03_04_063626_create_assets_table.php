@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('brand');
+            $table->string('description');
             $table->string('status');
             $table->float('price');
             $table->foreignId('category_id')

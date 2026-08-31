@@ -35,7 +35,7 @@
         <mat-form-field class="full-width" formGroupName="attributesControls">
             <mat-label>Parameter Name</mat-label>
             <mat-select formControlName="parameterID">
-                <mat-option *ngFor = "let par of parameters()" [value]="par.id">{{par.name}}</mat-option>
+                <mat-option *ngFor = "let par of parameters()" [value]="par.id">{{par.name}}<span *ngIf="par.is_required===1" class="required">*</span></mat-option>
             </mat-select>
         </mat-form-field>
 
