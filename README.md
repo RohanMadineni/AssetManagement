@@ -82,11 +82,11 @@ The system consists of:
 
   ### Run the notification queue consumer in a separate powershell window
   - $env:COMMIT_SHA="local"
-  - docker compose exec -d laravel php artisan rabbitmq:consume-notifications
+  - docker compose exec laravel php artisan rabbitmq:consume-notifications
  
   ### Run the elasticsearch queue consumer in a separate powershell window
   - $env:COMMIT_SHA="local"
-  - docker compose exec -d laravel php artisan app:consume-elastic-queue
+  - docker compose exec laravel php artisan app:consume-elastic-queue
     
 ### Useful commands: 
 
