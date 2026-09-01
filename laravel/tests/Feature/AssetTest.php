@@ -122,7 +122,7 @@ class AssetTest extends TestCase
             'warranty' => '2027-12-31',
             'price' => 1500,
             'selected_user' => 0,
-
+            'description' => '',
             'attributes' => [
                 $textParameter->id => 'Windows 11',
                 $numberParameter->id => '16',
