@@ -189,7 +189,7 @@ class AssetController extends Controller
                 'user_id'=>$user_id,
                 'status'=>$validated['status'],
                 'price'=>$validated['price'], 
-                
+                'description'=>$request->description,
             ]);
             $correlationId = request()->attributes->get('correlation_id');
             Log::info('Asset created', [

@@ -123,6 +123,7 @@ export class AddAssetComponent implements OnInit{
       brand: formValue.brand,
       warranty: formValue.warranty,
       price: formValue.price,
+      description: formValue.description,
       attributes
     };
   }

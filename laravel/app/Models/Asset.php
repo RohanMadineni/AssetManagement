@@ -17,6 +17,7 @@ class Asset extends Model
         'status',
         'price',
         'Warranty',
+        'description',
     ];
 
     public function category(){

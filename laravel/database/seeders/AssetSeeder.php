@@ -24,6 +24,7 @@ class AssetSeeder extends Seeder
             'category_id' => fake()->numberBetween(0, 4), 
             'user_id' => fake() ->numberBetween(0, 4), 
             'Warranty' => fake()->date('Y-m-d', 'now'),
+            'description'=>'',
         ]);
     }
 }
