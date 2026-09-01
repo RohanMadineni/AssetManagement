@@ -695,15 +695,15 @@ class AssetController extends Controller
         return response()->json(['message' => 'Asset returned']);
     }
 
-    public function history($id)
-    {
-        $history = AssetAssignment::with('user')
-            ->where('asset_id', $id)
-            ->orderByDesc('assigned_at')
-            ->get();
+    // public function history($id)
+    // {
+    //     $history = AssetAssignment::with('user')
+    //         ->where('asset_id', $id)
+    //         ->orderByDesc('assigned_at')
+    //         ->get();
 
-        return response()->json($history);
-    }
+    //     return response()->json($history);
+    // }
 
     public function recentlyAssigned(){
         $user_id = Auth::id();

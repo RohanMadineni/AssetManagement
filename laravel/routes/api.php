@@ -71,7 +71,6 @@ Route::middleware(['auth:sanctum', EnsureHasRole::class.':admin'])->group(functi
 Route::get('/notifications', function () {
     return Notification::where('user_id', Auth::id())
         ->where('is_read', 0)
-        // ->latest()
         ->get();
 })->middleware('auth:sanctum');
 
