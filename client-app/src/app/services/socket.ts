@@ -47,10 +47,11 @@ export class SocketService {
     // }
 
       this.socket = io(`${environment.socketUrl}`, {
+        transports: ['websocket'],
         query: {
           user_id: this.currentUser().id
-        }
-      });
+        },
+      }, );
 
 
       this.socket.on('notification', (body: Notification) => {

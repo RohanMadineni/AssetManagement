@@ -82,7 +82,11 @@ async function startRealtimeConsumer(io) {
         exchange,
         'notification.created'
     );
-    
+    // await channel.bindQueue(
+    //     queue,
+    //     exchange,
+    //     'notification.read'
+    // );
 
     channel.consume(
         queue,

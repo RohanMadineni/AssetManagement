@@ -69,6 +69,7 @@ Route::middleware(['auth:sanctum', EnsureHasRole::class.':admin'])->group(functi
     
 });
 Route::get('/notifications', function () {
+    
     return Notification::where('user_id', Auth::id())
         ->where('is_read', 0)
         ->get();
@@ -79,7 +80,21 @@ Route::put('/notifications/{id}', function ($id) {
     $notification->update([
         'is_read' => 1
     ]);
-
+    $correlationId = request()->attributes->get('correlation_id');
+    app(RabbitMQPublisher::class)->publish(
+        'notification.created',
+        [
+            'event' => 'notification.created',
+            'id' => $notification->id,
+            'user_id' => $notification->user_id,
+            'title' => $notification->title,
+            'message' => $notification->message,
+            'type' => $notification->type,
+            'is_read' => $notification->is_read,
+            'created_at' => $notification->created_at,
+            'correlation_id' => $correlationId,
+        ]
+    );
     return response()->json($notification);
 })->middleware('auth:sanctum');;
 

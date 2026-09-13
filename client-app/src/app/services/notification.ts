@@ -38,12 +38,20 @@ export class NotificationService {
 
   }
   add(notification: Notification) {
-    this.notifications.update(list => [
-        notification,
-        ...list
-    ]);
-    // this.loadNotifications();
-    this.toastr.success(notification.title + " " + notification.message).onTap.subscribe(() => {this.markAsRead(notification.id);});
+
+    console.log(notification);
+
+    if(notification.is_read===0){
+      this.notifications.update(list => [
+          notification,
+          ...list
+      ]);
+      
+      this.toastr.success(notification.title + " " + notification.message, '', {
+                            timeOut: 2000
+                          }).onTap.subscribe(() => {this.markAsRead(notification.id);});
+    }
+    else this.loadNotifications();
   }
 
   markAsRead(id: number) {

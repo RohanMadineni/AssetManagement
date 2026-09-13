@@ -126,7 +126,7 @@ class ConsumeAssetNotifications extends Command
                             'title' => 'Asset Created',
                             'message' => $event['name'],
                             'type' => 'success',
-                            'is_read' => false,
+                            'is_read' => 0,
                         ]);
                         $this->info(
                             'Notification created'
@@ -155,7 +155,7 @@ class ConsumeAssetNotifications extends Command
                             'title' => 'Asset Deleted',
                             'message' => $event['name'],
                             'type' => 'success',
-                            'is_read' => false
+                            'is_read' => 0
                         ]);
                         $this->info(
                             'Notification Created'
@@ -183,7 +183,7 @@ class ConsumeAssetNotifications extends Command
                             'title' => 'Asset Updated',
                             'message' => $event['name'],
                             'type' => 'success',
-                            'is_read' => false
+                            'is_read' => 0
                         ]);
                         $this->info(
                             'Notification Created'
@@ -210,7 +210,7 @@ class ConsumeAssetNotifications extends Command
                             'title' => 'Asset Assigned',
                             'message' => $event['name'],
                             'type' => 'success',
-                            'is_read' => false
+                            'is_read' => 0
                         ]);
                         $this->info(
                             'Notification Created'
@@ -237,7 +237,7 @@ class ConsumeAssetNotifications extends Command
                             'title' => $event['title'],
                             'message' => $event['message'],
                             'type' => 'success',
-                            'is_read' => false
+                            'is_read' => 0
 
                         ]);
                         $this->info(

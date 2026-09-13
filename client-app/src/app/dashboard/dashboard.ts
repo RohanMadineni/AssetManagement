@@ -85,8 +85,10 @@ export class DashboardPage implements OnInit{
           this.maintenanceAssets.set(res.under_maintenance);
           this.labels.set(res.catNames);
           this.totalvalue.set(res.totalvalue);
+          // console.log(res.cat_Array);
           this.series.set(Object.values(res.cat_Array));
           this.categories.set(Object.keys(res.cat_Array).length);
+          console.log(res.cat_Array);
           this.chartOptions.set({
             ...this.chartOptions(),
             // title: {text: "Assets By Category"},

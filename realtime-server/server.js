@@ -6,7 +6,8 @@ import startRealtimeConsumer from './consumers/realTimeConsumer.js';
 const app = express();
 const server = createServer(app);
 const io = new Server(server, {
-  cors: { origin: 'https://localhost' } // Allow CORS for development
+//   cors: { origin: ['https://localhost', 'http://localhost:4200', 'https://10.0.2.16'] } // Allow CORS for development
+  cors: {origin:'*'}
 });
 
 export { io };
@@ -19,7 +20,9 @@ io.on('connection', (socket) => {
 });
 
 app.use(express.json());
-
+app.get('/', (req, res) => {
+    res.send('Node server is reachable');
+});
 // app.post('/AssetCreated', (req, res)=>{
 //     const body = req.body;
 
@@ -102,4 +105,4 @@ app.post('/UserUpdated', (req, res)=>{
 });
 
 startRealtimeConsumer(io);
-server.listen(3000);
+server.listen(3000, '0.0.0.0');
