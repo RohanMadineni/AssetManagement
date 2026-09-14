@@ -40,30 +40,45 @@ export class NotificationService {
   add(notification: Notification) {
 
     console.log(notification);
-
+    this.notifications.update(list => {
+      const index = list.findIndex(n => n.id === notification.id);
+      if(index===-1) {
+        return [notification, ...list];
+      }
+      else {
+        const updated = [...list];
+        updated[index] = notification;
+        return updated;
+      }
+    });
     if(notification.is_read===0){
-      this.notifications.update(list => [
-          notification,
-          ...list
-      ]);
+      // this.notifications.update(list => [
+      //     notification,
+      //     ...list
+      // ]);
       
       this.toastr.success(notification.title + " " + notification.message, '', {
                             timeOut: 2000
                           }).onTap.subscribe(() => {this.markAsRead(notification.id);});
     }
-    else this.loadNotifications();
+    else {
+      this.markAsReadLocally(notification.id);
+    }
   }
 
   markAsRead(id: number) {
+    this.http.put<any>(`${environment.apiUrl}/notifications/${id}`, {}).subscribe((res)=>{console.log(res);});
+
+    this.markAsReadLocally(id);
+  }
+  markAsReadLocally(id: number) {
     this.notifications.update(list =>
-      list.map(n =>
+      list.map(n => 
         n.id === id
-          ? { ...n, is_read: 1 }
-          : n
+        ? { ...n, is_read: 1}
+        : n
       )
-    );
-    this.http.put<any>(`${environment.apiUrl}/notifications/${id}`, {}).subscribe((res)=>{console.log(res);this.loadNotifications();});
-    
+    )
   }
 
   unreadCount() {

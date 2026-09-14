@@ -34,7 +34,7 @@ export class AssetListPage implements OnInit {
     status: '',
     search:''
   };
-  isLoading = false;
+  isLoading = signal(false);
   @Input() user:any;
   @Input() use_name:any;
   @Output() back = new EventEmitter<void>();
@@ -53,13 +53,13 @@ export class AssetListPage implements OnInit {
       selected_user: this.user?this.user:0,
       ...this.filters
     };
-    this.isLoading = true;
+    this.isLoading.set(true);
     this.assetService.getAssets(params).subscribe(res => {
       setTimeout(()=>{
         console.log(res);
         this.assets.set(res.data);
         this.total.set(res.total);
-        this.isLoading = false;
+        this.isLoading.set(false);
       });
     });
   }
@@ -101,7 +101,8 @@ export class AssetListPage implements OnInit {
     });
   }
   returnAsset(asset_id: any){
-    this.assetService.returnAsset(asset_id).subscribe(()=>{
+    this.assetService.returnAsset(asset_id).subscribe((result)=>{
+      if(result)
       this.loadAssets();
     });
   }

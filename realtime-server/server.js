@@ -13,7 +13,6 @@ const io = new Server(server, {
 export { io };
 
 io.on('connection', (socket) => {
-//   socket.broadcast.emit('hi');
   console.log('hi');
   socket.join(socket.handshake.query.user_id);
   console.log(socket.handshake.query.user_id);

@@ -151,19 +151,14 @@
 
 <mat-menu #notificationMenu="matMenu">
 
-  <!-- <div *ngIf="!n.is_read" *ngFor="let n of notificationService.notifications()"> -->
+    <button *ngFor="let n of notificationService.notifications().filter(n => n.is_read === 0)"  mat-menu-item (click)="onRead(n.id)" style="width:200px;">
 
-    <button *ngFor="let n of notificationService.notifications()"  mat-menu-item (click)="onRead(n.id)" style="width:200px;">
-
-      <!-- <div> -->
-        <!-- <strong></strong> -->
         <p>{{ n.title }}: {{ n.message }}</p>
-      <!-- </div> -->
+      
 
     </button>
     <button mat-menu-item (click)="markallRead()" style="width:200px;">
       <mat-icon>visibility</mat-icon>Mark all as read
     </button>
-  <!-- </div> -->
 
 </mat-menu>

@@ -51,7 +51,7 @@ export class SocketService {
         query: {
           user_id: this.currentUser().id
         },
-      }, );
+      },);
 
 
       this.socket.on('notification', (body: Notification) => {

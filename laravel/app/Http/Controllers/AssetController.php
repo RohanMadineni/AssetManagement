@@ -59,7 +59,7 @@ class AssetController extends Controller
     try{
         return Cache::tags(['assets'])->remember($cacheKey, now()->addMinutes(10), function () use ($user_id, $request) {
 
-            $query = Asset::with('attribute_values.parameter', 'currentAssignment.user')
+            $query = Asset::with('attribute_values.parameter', 'currentAssignment.user', 'category')
                 ->AssignedTo($user_id);
 
             if ($request->category_id) {
@@ -85,7 +85,7 @@ class AssetController extends Controller
         });
     } catch (\Throwable $e) {
 
-        $query = Asset::with('attribute_values.parameter', 'currentAssignment.user')
+        $query = Asset::with('attribute_values.parameter', 'currentAssignment.user', 'category')
                 ->AssignedTo($user_id);
 
             if ($request->category_id) {
@@ -124,7 +124,7 @@ class AssetController extends Controller
     try{
         return Cache::tags(['assets'])->remember($cacheKey, now()->addMinutes(10), function () use ($request) {
 
-            $query = Asset::with('attribute_values.parameter', 'currentAssignment.user');
+            $query = Asset::with('attribute_values.parameter', 'currentAssignment.user', 'category');
 
             if ($request->category_id) {
                 $query->where('category_id', $request->category_id);
@@ -145,7 +145,7 @@ class AssetController extends Controller
         });
     } catch (\Throwable $e) {
 
-            $query = Asset::with('attribute_values.parameter', 'currentAssignment.user');
+            $query = Asset::with('attribute_values.parameter', 'currentAssignment.user', 'category');
 
             if ($request->category_id) {
                 $query->where('category_id', $request->category_id);
@@ -363,7 +363,7 @@ class AssetController extends Controller
                             $assigned = $contvalues['assigned'] ?? 0;
                             $maintenance = $contvalues['under maintenance'] ?? 0;
 
-                            $categories = $assets->countBy('category_id');
+                            $categories = $assets->countBy('category_id')->toArray();
 
                             // $cat_names = Category::pluck('name', 'id');
                             $cat_names = Cache::remember(
@@ -396,7 +396,7 @@ class AssetController extends Controller
                             $assigned = $contvalues['assigned'] ?? 0;
                             $maintenance = $contvalues['under maintenance'] ?? 0;
 
-                            $categories = $assets->countBy('category_id');
+                            $categories = $assets->countBy('category_id')->toArray();
 
                             // $cat_names = Category::pluck('name', 'id');
                             $cat_names = Category::pluck('name', 'id');
