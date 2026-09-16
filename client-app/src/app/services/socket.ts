@@ -8,29 +8,36 @@ import { Subject } from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
+
 // export class SocketService {
 
-  
 //   currentUser = signal<any>(null);
 //   private socket!: Socket;
-//   constructor(private notificationService: NotificationService){
-    
-//     const user = localStorage.getItem('user');
-//     if (user) {
-//               this.currentUser.set(JSON.parse(user));
-//     }   
-//     this.socket = io(`${environment.socketUrl}`, {query: {user_id: this.currentUser().id}});
-    
-//     this.socket.on('notification', (body) => {
-//       console.log(body);
-//       this.notificationService.loadNotifications();
-//       this.notificationService.add({...body});
-//     });
-    
-//   }
- 
-// }
+//   private notificationSubject = new Subject<Notification>();
+//   notification$ = this.notificationSubject.asObservable();
 
+//   constructor() {
+
+//     const user = localStorage.getItem('user');
+
+//     if (user) {
+//       this.currentUser.set(JSON.parse(user));
+//     // }
+
+//       this.socket = io(`${environment.socketUrl}`, {
+//         transports: ['websocket'],
+//         query: {
+//           user_id: this.currentUser().id
+//         },
+//       },);
+
+
+//       this.socket.on('notification', (body: Notification) => {
+//         this.notificationSubject.next(body);
+//       });
+//     }
+//   }
+// }
 export class SocketService {
 
   currentUser = signal<any>(null);
@@ -38,13 +45,35 @@ export class SocketService {
   private notificationSubject = new Subject<Notification>();
   notification$ = this.notificationSubject.asObservable();
 
-  constructor() {
+  // constructor() {
 
+  //   const user = localStorage.getItem('user');
+
+  //   if (user) {
+  //     this.currentUser.set(JSON.parse(user));
+  //   // }
+
+  //     this.socket = io(`${environment.socketUrl}`, {
+  //       transports: ['websocket'],
+  //       query: {
+  //         user_id: this.currentUser().id
+  //       },
+  //     },);
+
+
+  //     this.socket.on('notification', (body: Notification) => {
+  //       this.notificationSubject.next(body);
+  //     });
+  //   }
+  // }
+  connect() {
+    if (this.socket) {
+      return;
+    }
     const user = localStorage.getItem('user');
-
+    
     if (user) {
       this.currentUser.set(JSON.parse(user));
-    // }
 
       this.socket = io(`${environment.socketUrl}`, {
         transports: ['websocket'],
@@ -53,10 +82,19 @@ export class SocketService {
         },
       },);
 
+      this.socket.connect();
 
       this.socket.on('notification', (body: Notification) => {
         this.notificationSubject.next(body);
       });
-    }
+    }  
+  }
+
+  disconnect() {
+
+    this.socket?.disconnect();
+
+    // this.socket = null;
+    this.currentUser.set(null);
   }
 }

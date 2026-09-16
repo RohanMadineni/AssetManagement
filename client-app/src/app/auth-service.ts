@@ -5,6 +5,7 @@ import { tap, shareReplay } from 'rxjs';
 import { RequestService } from './request-service';
 import moment from 'moment';
 import { environment } from '../environment';
+import { SocketService } from './services/socket';
 
 @Injectable({
   providedIn: 'root'
@@ -12,23 +13,20 @@ import { environment } from '../environment';
 // private http:HttpClient
 export class AuthService {
  
-  constructor(private requestService: RequestService){
+  constructor(private requestService: RequestService, private socketService: SocketService){
 
   }
 
   login(username:string, password:string){
     return this.requestService.PostRequest(`${environment.apiUrl}/auth/login`, {username, password}).pipe(
-        tap(response=>{this.setSession(response);})
+        tap(response=>{
+          this.setSession(response);
+          this.socketService.connect();
+        })
     );
   }
 
   register(username:any, password:any, role:any, email:any){
-    // const token = localStorage.getItem('token');
-
-    // const headers = {
-    //   Authorization: `Bearer ${token}`
-    // };
-
     // return this.http.post<User>('http://localhost:8000/api/auth/register', {username, password, role});
     return this.requestService.PostRequest(`${environment.apiUrl}/auth/register`, {username, password, role, email});
   }
